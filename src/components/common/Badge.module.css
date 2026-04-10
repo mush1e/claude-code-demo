@@ -1,0 +1,40 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+}
+
+.badge.removable {
+  padding-right: 4px;
+  cursor: pointer;
+}
+
+.badge.removable:hover {
+  background: var(--danger-light);
+  color: var(--danger);
+}
+
+.removeBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  margin-left: 2px;
+  border-radius: 50%;
+  font-size: 10px;
+  line-height: 1;
+}
+
+.low { background: rgba(107, 114, 128, 0.1); color: var(--priority-low); }
+.medium { background: rgba(59, 130, 246, 0.1); color: var(--priority-medium); }
+.high { background: rgba(245, 158, 11, 0.1); color: var(--priority-high); }
+.urgent { background: rgba(239, 68, 68, 0.1); color: var(--priority-urgent); }

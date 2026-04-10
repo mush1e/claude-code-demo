@@ -1,0 +1,182 @@
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-light);
+  position: relative;
+  transition: all var(--transition-fast);
+  cursor: default;
+}
+
+.item:hover {
+  background: var(--bg-hover);
+}
+
+.item:hover .actions {
+  opacity: 1;
+}
+
+.dragHandle {
+  display: flex;
+  align-items: center;
+  padding: 4px 0;
+  color: var(--text-tertiary);
+  cursor: grab;
+  font-size: 12px;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.item:hover .dragHandle {
+  opacity: 1;
+}
+
+.dragHandle:active {
+  cursor: grabbing;
+}
+
+.dragging {
+  opacity: 0.5;
+  background: var(--bg-hover);
+}
+
+.priorityBar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  border-radius: 0 2px 2px 0;
+  transition: background-color var(--transition-fast);
+}
+
+.priorityBar.low { background: var(--priority-low); }
+.priorityBar.medium { background: var(--priority-medium); }
+.priorityBar.high { background: var(--priority-high); }
+.priorityBar.urgent { background: var(--priority-urgent); }
+
+.checkbox {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  margin-top: 1px;
+}
+
+.checkbox:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+
+.checkbox.checked {
+  background: var(--success);
+  border-color: var(--success);
+}
+
+.checkmark {
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  position: relative;
+  transition: color var(--transition-normal);
+}
+
+.title.completed {
+  color: var(--text-tertiary);
+  text-decoration: line-through;
+  text-decoration-color: var(--text-tertiary);
+}
+
+.description {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.dueDate {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dueDate.overdue {
+  color: var(--danger);
+  font-weight: 500;
+}
+
+.dueDate.today {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.actionBtn {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  color: var(--text-tertiary);
+  transition: all var(--transition-fast);
+}
+
+.actionBtn:hover {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.actionBtn.delete:hover {
+  background: var(--danger-light);
+  color: var(--danger);
+}
